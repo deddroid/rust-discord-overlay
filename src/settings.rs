@@ -203,6 +203,7 @@ fn voice_page(ctx: &Ctx) -> adw::PreferencesPage {
     g.add(&spin(ctx, "Grace period", "seconds", c.only_speaking_grace as f64, 0.0, 360.0,
         |cfg, v| cfg.voice.only_speaking_grace = v as u32));
     g.add(&switch(ctx, "Highlight self", None, c.highlight_self, |cfg, v| cfg.voice.highlight_self = v));
+    g.add(&switch(ctx, "Hide self", None, c.hide_self, |cfg, v| cfg.voice.hide_self = v));
     g.add(&switch(ctx, "Show channel title", None, c.show_title, |cfg, v| cfg.voice.show_title = v));
     g.add(&switch(ctx, "Show connection status", None, c.show_connection,
         |cfg, v| cfg.voice.show_connection = v));

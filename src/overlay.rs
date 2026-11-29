@@ -179,7 +179,10 @@ fn draw_voice(cr: &cairo::Context, state: &SharedState, surfaces: &mut SurfaceCa
         let users = if s.voice_users.is_empty() {
             if s.config.show_test_users { fake_users() } else { vec![] }
         } else {
-            s.voice_users.values().cloned().collect()
+            let me = s.config.voice.hide_self.then(|| s.self_user_id.clone()).flatten();
+            s.voice_users.values()
+                .filter(|u| me.as_deref() != Some(u.user_id.as_str()))
+                .cloned().collect()
         };
         (s.config.voice.clone(), users)
     };
