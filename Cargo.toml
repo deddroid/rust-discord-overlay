@@ -4,6 +4,7 @@ version = "0.2.2"
 edition = "2021"
 description = "Discord overlay for Linux - Rust rewrite of Discover"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/deddroid/rust-discord-overlay"
 
 [[bin]]
 name = "rust-discord-overlay"
