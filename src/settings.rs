@@ -2,6 +2,7 @@
 //! Every change is written to config.toml and pushed to the running overlay
 //! after a short debounce, so there is no Save/Apply step.
 
+use crate::about;
 use crate::config::{Anchor, AvatarOrder, Config};
 use adw::prelude::*;
 use gtk4::{gdk, glib, pango, Align, ColorDialog, ColorDialogButton, FontDialog, FontDialogButton, StringList};
@@ -349,7 +350,33 @@ fn advanced_page(ctx: &Ctx) -> adw::PreferencesPage {
     row.add_suffix(&open);
     g.add(&row);
 
+    let g = group(&page, "About", None);
+    let row = adw::ActionRow::builder()
+        .title(format!("About {}", about::APP_NAME))
+        .subtitle(format!("Version {}", about::VERSION))
+        .activatable(true)
+        .build();
+    row.add_suffix(&gtk4::Image::from_icon_name("go-next-symbolic"));
+    row.connect_activated(|row| about_dialog().present(Some(row)));
+    g.add(&row);
+
     page
+}
+
+fn about_dialog() -> adw::AboutDialog {
+    let dialog = adw::AboutDialog::builder()
+        .application_name(about::APP_NAME)
+        .application_icon("rust-discord-overlay")
+        .version(about::VERSION)
+        .comments(format!("{}\n\n{}", about::DESCRIPTION, about::DISCLAIMER))
+        .developer_name(about::CREDITS)
+        .website(about::REPOSITORY)
+        .issue_url(about::ISSUES)
+        // Cargo.toml says GPL-3.0-or-later; a test in about.rs keeps the two in step
+        .license_type(gtk4::License::Gpl30)
+        .build();
+    dialog.add_credit_section(Some("Based on"), &[about::UPSTREAM]);
+    dialog
 }
 
 // ── Row helpers ───────────────────────────────────────────────────────────────

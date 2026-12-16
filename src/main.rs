@@ -1,3 +1,4 @@
+mod about;
 mod audio;
 mod avatar;
 mod cli;

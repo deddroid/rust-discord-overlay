@@ -1,3 +1,4 @@
+use crate::about;
 use ksni::TrayMethods;
 use std::time::Duration;
 use tracing::{info, warn};
@@ -37,6 +38,7 @@ impl ksni::Tray for RdoTray {
                 ..Default::default()
             }),
             ksni::MenuItem::Separator,
+            about_menu(),
             ksni::MenuItem::Standard(ksni::menu::StandardItem {
                 label: "Quit".into(),
                 icon_name: "application-exit".into(),
@@ -59,6 +61,35 @@ impl ksni::Tray for RdoTray {
                 ..Default::default()
             }),
         ]
+    }
+}
+
+fn about_menu() -> ksni::MenuItem<RdoTray> {
+    let link = |label: &str, url: &'static str| -> ksni::MenuItem<RdoTray> {
+        ksni::MenuItem::Standard(ksni::menu::StandardItem {
+            label: label.into(),
+            activate: Box::new(move |_: &mut RdoTray| open_url(url)),
+            ..Default::default()
+        })
+    };
+    ksni::MenuItem::SubMenu(ksni::menu::SubMenu {
+        label: "About".into(),
+        submenu: vec![
+            ksni::MenuItem::Standard(ksni::menu::StandardItem {
+                label: about::name_and_version(),
+                enabled: false,
+                ..Default::default()
+            }),
+            link("GitHub Page", about::REPOSITORY),
+            link("Report an Issue", about::ISSUES),
+        ],
+        ..Default::default()
+    })
+}
+
+fn open_url(url: &str) {
+    if let Err(e) = std::process::Command::new("xdg-open").arg(url).spawn() {
+        warn!("Cannot open {url}: {e}");
     }
 }
 
